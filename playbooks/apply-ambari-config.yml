@@ -1,0 +1,11 @@
+---
+- name: Apply a reviewed Ambari configuration version
+  hosts: localhost
+  gather_facts: false
+  vars:
+    ambari_cluster: "{{ required_ambari_cluster | mandatory }}"
+    ambari_config_type: "{{ required_ambari_config_type | mandatory }}"
+    ambari_config_tag: "{{ required_ambari_config_tag | mandatory }}"
+    ambari_properties: "{{ required_ambari_properties | mandatory }}"
+  roles:
+    - role: ambari_config

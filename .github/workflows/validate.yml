@@ -1,0 +1,23 @@
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check YAML formatting
+        run: yamllint .
+      - name: Check Ansible style
+        run: ansible-lint playbooks roles
+      - name: Check playbook syntax
+        run: ansible-playbook --syntax-check -i inventory/hosts.example.yml playbooks/modern-preflight.yml
+      - name: Detect committed secrets
+        run: gitleaks detect --source . --no-git --redact

@@ -1,0 +1,8 @@
+# Replace placeholders with real GitHub organization teams before enabling
+# required CODEOWNER review on main.
+* @platform-engineering
+/playbooks/ @platform-engineering @cluster-smes
+/roles/ @platform-engineering @cluster-smes
+/inventory/ @platform-engineering @cluster-smes
+/docs/security/ @platform-engineering @secops
+/.github/ @platform-engineering @secops

@@ -1,0 +1,27 @@
+---
+- name: Create a versioned Ambari configuration tag through the REST API
+  ansible.builtin.uri:
+    url: "{{ ambari_url }}/api/v1/clusters/{{ ambari_cluster }}"
+    method: PUT
+    user: "{{ ambari_api_user }}"
+    password: "{{ ambari_api_password }}"
+    force_basic_auth: true
+    validate_certs: true
+    body_format: json
+    body:
+      Clusters:
+        desired_config:
+          type: "{{ ambari_config_type }}"
+          tag: "{{ ambari_config_tag }}"
+          properties: "{{ ambari_properties }}"
+    status_code: 200
+  no_log: true
+  register: ambari_config_result
+
+- name: Record Ambari configuration outcome without credentials
+  ansible.builtin.debug:
+    msg:
+      cluster: "{{ ambari_cluster }}"
+      config_type: "{{ ambari_config_type }}"
+      config_tag: "{{ ambari_config_tag }}"
+      status: "{{ ambari_config_result.status }}"

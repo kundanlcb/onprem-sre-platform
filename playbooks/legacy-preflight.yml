@@ -1,0 +1,16 @@
+---
+- name: Raw-only pre-flight checks for Python 3.5 nodes
+  hosts: legacy_py35
+  gather_facts: false
+  become: false
+  serial: 1
+  max_fail_percentage: 0
+  tasks:
+    - name: Verify Python 3.5 with raw SSH only
+      ansible.builtin.raw: >-
+        python3.5 -c 'import sys; assert sys.version_info[:2] == (3, 5), sys.version'
+      changed_when: false
+    - name: Verify root filesystem headroom with raw SSH only
+      ansible.builtin.raw: >-
+        test "$(df -Pk / | awk 'NR==2 {print $5}' | tr -d '%')" -lt 85
+      changed_when: false

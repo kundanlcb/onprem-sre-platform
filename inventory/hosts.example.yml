@@ -1,0 +1,18 @@
+all:
+  children:
+    modern_linux:
+      vars:
+        ansible_python_interpreter: /usr/bin/python3
+      children:
+        kafka:
+          hosts:
+            kafka-01.example.internal:
+        hdfs_datanodes:
+          hosts:
+            hdfs-dn-01.example.internal:
+    legacy_py35:
+      vars:
+        ansible_python_interpreter: /usr/bin/python3.5
+        ansible_gathering: explicit
+      hosts:
+        stg-hdp201.example.internal:

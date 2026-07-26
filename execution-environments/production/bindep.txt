@@ -1,0 +1,4 @@
+gcc [compile]
+python3-devel [compile]
+libffi-devel [compile]
+openssl-devel [compile]

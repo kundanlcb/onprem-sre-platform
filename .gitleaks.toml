@@ -1,0 +1,4 @@
+title = "On-prem SRE platform secret scanning policy"
+
+[extend]
+useDefault = true

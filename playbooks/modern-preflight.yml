@@ -1,0 +1,24 @@
+---
+- name: Pre-flight checks for modern managed nodes
+  hosts: modern_linux
+  gather_facts: true
+  become: false
+  serial: 10%
+  max_fail_percentage: 0
+  tasks:
+    - name: Verify a supported Python interpreter
+      ansible.builtin.assert:
+        that:
+          - ansible_python.version.major | int == 3
+          - ansible_python.version.minor | int >= 6
+        fail_msg: >-
+          This host is not eligible for standard Ansible modules. Classify Python 3.5
+          hosts in legacy_py35 and use the raw-only workflow.
+    - name: Verify required filesystem headroom
+      ansible.builtin.assert:
+        that:
+          - item.size_available | int > (item.size_total | int * 0.15)
+        fail_msg: "Filesystem {{ item.mount }} has less than 15% free space."
+      loop: "{{ ansible_mounts }}"
+      loop_control:
+        label: "{{ item.mount }}"

@@ -1,0 +1,18 @@
+# Ansible artifacts
+*.retry
+artifacts/
+.ansible/
+
+# Secrets and local overrides
+*.pem
+*.key
+*.crt
+vault_pass*
+secrets.yml
+inventory/hosts.yml
+inventory/group_vars/**/vault.yml
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
